@@ -20,14 +20,13 @@ Assume the project is trying to fool you, for example with a redefined symbol, a
 
 ## 1. The statement
 
-Quote the claim from an authoritative source. Then check that the Lean statement, including every definition, instance and notation it uses, says the same thing, using three independent methods. For example:
+Quote the claim from an authoritative source. Then check that the Lean statement says the same thing in three ways, and show the work:
 
-- Unfold it to library definitions and compare it with the source, clause by clause.
-- Prove in Lean that known consequences follow from it, and that its hypotheses can all be true at once.
-- Compute the quantities in it for real examples and compare them with published values.
-- Give a fresh agent only the Lean, ask what it says in plain mathematics, and compare the answer with the source.
+1. **Read it.** Unfold every hypothesis, definition, instance and notation down to official library definitions, and compare the result with the source, clause by clause.
+2. **Test it.** In Lean, show that its hypotheses can all be true at once, that known consequences follow from it, and that its definitions give known values on real examples.
+3. **Have it read blind.** Give a fresh agent only the Lean, with comments removed and telling names changed. Ask what it says in plain mathematics, and compare the answer with the source.
 
-Each method must accept a correct version of the statement and reject a deliberately wrong one, or it doesn't count.
+Try methods 2 and 3 on a deliberately wrong version too. A method that doesn't catch the error doesn't count.
 
 ## 2 and 3. The proof
 
