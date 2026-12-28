@@ -1,6 +1,6 @@
 ---
 name: verify-lean-theorem
-description: Verify beyond a reasonable doubt that a Lean theorem is proven and says what is claimed. Use when asked to check, verify, audit or trust a Lean theorem or proof, or any claim that something was proven in Lean.
+description: An AI agent skill that verifies beyond a reasonable doubt that a Lean theorem both says what is claimed and is proven. Use when asked to check, verify, audit or trust a Lean theorem or proof, or any claim that something was proven in Lean.
 ---
 
 # Verify a Lean theorem
