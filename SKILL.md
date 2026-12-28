@@ -1,9 +1,11 @@
 ---
 name: verify-lean-theorem
-description: Verify that a Lean theorem is really proven and really says what is claimed. Use when asked to check, verify, audit or trust a Lean theorem or proof, or any claim that something was proven in Lean.
+description: Verify beyond a reasonable doubt that a Lean theorem is proven and says what is claimed. Use when asked to check, verify, audit or trust a Lean theorem or proof, or any claim that something was proven in Lean.
 ---
 
 # Verify a Lean theorem
+
+Nothing is ever proven with absolute certainty, so the standard here is beyond a reasonable doubt: evidence has ruled out every reasonable way the claim could be wrong. Each check below rules out some of them.
 
 Run the checks in order and mark each one PASS, FAIL or INCONCLUSIVE. Missing evidence, a crash or a setup problem is INCONCLUSIVE. If one fails, you can stop.
 
@@ -58,4 +60,4 @@ Find someone other than the authors and you who has run comparator, or at least 
 - Checks 1 to 4 PASS: **Machine-verified**
 - Anything else: **Incomplete**
 
-Report the verdict, then the evidence for each check with links, then what was not checked.
+Report the verdict, then the evidence for each check with links, then what was not checked and what doubt remains.
