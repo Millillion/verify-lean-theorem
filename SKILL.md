@@ -5,13 +5,20 @@ description: Verify beyond a reasonable doubt that a Lean theorem is proven and 
 
 # Verify a Lean theorem
 
-Nothing is ever proven with absolute certainty, so the standard here is beyond a reasonable doubt: evidence has ruled out every reasonable way the claim could be wrong. Each check below rules out some of them.
+Nothing is ever proven with absolute certainty, so the standard here is beyond a reasonable doubt: evidence has ruled out every reasonable way the claim could be wrong. There are four, and any of the first three can be an honest mistake or deliberate cheating:
 
-Run the checks in order and mark each one PASS, FAIL or INCONCLUSIVE. Missing evidence, a crash or a setup problem is INCONCLUSIVE. If one fails, you can stop.
+| | Reasonable doubt | Ruled out by |
+|---|---|---|
+| 1 | The statement doesn't say what is claimed | Three independent methods, with the work shown |
+| 2 | The proof assumes something unproven | Allowing only Lean's three standard axioms |
+| 3 | The proof is invalid | Several independent checkers, including one that is itself proven sound |
+| 4 | We made a mistake | An outside expert confirms the statement, and someone else gets the same result on the proof |
 
-Treat the project as untrusted. Reading it is safe, but building or importing it runs its code, so do that only through `lake comparator`, which uses a sandbox. To experiment with a definition, read it first, then copy it into a file of your own.
+Check them in order and mark each one PASS (ruled out), FAIL (the doubt is real) or INCONCLUSIVE (missing evidence, a crash or a setup problem). If one fails, you can stop.
 
-## 1. Statement
+Assume the project is trying to fool you, for example with a redefined symbol, a hidden axiom, a fake library or a proof that tricks a checker. Reading it is safe, but building or importing it runs its code, so do that only through `lake comparator`, which uses a sandbox. To experiment with a definition, read it first, then copy it into a file of your own.
+
+## 1. The statement
 
 Quote the claim from an authoritative source. Then check that the Lean statement, including every definition, instance and notation it uses, says the same thing, using three independent methods. For example:
 
@@ -20,9 +27,11 @@ Quote the claim from an authoritative source. Then check that the Lean statement
 - Compute the quantities in it for real examples and compare them with published values.
 - Give a fresh agent only the Lean, ask what it says in plain mathematics, and compare the answer with the source.
 
-Each method must accept a correct version of the statement and reject a deliberately wrong one, or it doesn't count. Show the work.
+Each method must accept a correct version of the statement and reject a deliberately wrong one, or it doesn't count.
 
-## 2. Build, 3. Axioms, 4. Kernels
+## 2 and 3. The proof
+
+One command checks both. It needs Linux with elan and bubblewrap.
 
 Make a new Lake project of your own, so that a fake Lean, a fake library or a build script in theirs can't affect the result. Put in it:
 
@@ -43,21 +52,20 @@ Make a new Lake project of your own, so that a fake Lean, a fake library or a bu
 
 Run `lake update`, then `lake comparator --paranoid`.
 
-Only exit code 0 passes. It means the project builds, proves exactly your statement, uses only the standard axioms, and is accepted by several independent kernels. Never go by the printed text, which the project can fake. On any other exit code, find out whether the proof or your setup is at fault.
+Only exit code 0 passes. It means the proof proves exactly your statement, uses only the standard axioms, and is accepted by every checker. Never take a PASS from the printed text, which the project can fake. On any other exit code, use the text to find the cause, and run a trivial honest theorem the same way to see whether your setup is at fault.
 
-## 5. Outside expert
+## 4. Our own mistakes
 
-Find at least one named expert who has publicly confirmed that this exact Lean statement expresses the claim. They must be independent of the proof's authors and must not have written the statement. A serious unanswered objection prevents a PASS.
+Find both:
 
-## 6. Replication
-
-Find someone other than the authors and you who has run comparator, or at least two kernels, on this theorem and published the evidence.
+- **An outside expert:** at least one named expert who has publicly confirmed that this exact Lean statement expresses the claim. They must be independent of the proof's authors and must not have written the statement. A serious unanswered objection prevents a PASS.
+- **A replication:** someone other than the authors and you who has run comparator, or at least two checkers, on this theorem and published the evidence.
 
 ## Verdict
 
 - Any FAIL: **Not verified**
-- All six PASS: **Verified beyond a reasonable doubt**
-- Checks 1 to 4 PASS: **Machine-verified**
+- All four PASS: **Verified beyond a reasonable doubt**
+- Only 1 to 3 PASS: **Machine-verified**
 - Anything else: **Incomplete**
 
-Report the verdict, then the evidence for each check with links, then what was not checked and what doubt remains.
+Report the verdict, the evidence for each check with links, what was not checked, and what doubt remains. Some always does, such as a flaw shared by every checker, but without evidence for it, it isn't a reasonable one.
