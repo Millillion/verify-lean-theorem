@@ -66,7 +66,7 @@ Find both, from people independent of the proof's authors and of you:
 - **An outside expert:** at least one named expert in the claim's subject who has publicly explained that this exact Lean statement says what is claimed. They must not have written the statement.
 - **A replication:** someone who has run comparator with several independently written checkers on this theorem and published the result.
 
-Make sure each source really belongs to that person, for example through their university's website. Also search for objections. A specific one that nobody has answered with evidence prevents a PASS.
+Make sure each source really belongs to that person, for example through their university's website. Also search for objections. A specific one that the evidence doesn't answer prevents a PASS.
 
 ## Verdict
 
