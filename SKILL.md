@@ -55,7 +55,9 @@ Run `lake update`, then `lake comparator --paranoid`. Never leave out `--paranoi
 
 Before running it again, delete your project's `.lake` folder. The proof's code can tamper with that folder during a run and make the next one pass.
 
-Only exit code 0 passes. It means the proof proves exactly your statement, uses only the standard axioms, and is accepted by every checker. Never take a PASS from the printed text, which the project can fake. On any other exit code, use the text to find the cause, and run a trivial honest theorem the same way to see whether your setup is at fault.
+Only exit code 0 passes. It means the proof proves exactly your statement, uses only the standard axioms, and is accepted by every checker. Never take a PASS from the printed text, which the project can fake. Before you trust a PASS, run a fake proof the same way and make sure it fails. Piping the output into a log, for example, can turn a rejection into exit code 0.
+
+On any other exit code, use the text to find the cause, and run a trivial honest theorem the same way to see whether your setup is at fault.
 
 ## 4. Our own mistakes
 
