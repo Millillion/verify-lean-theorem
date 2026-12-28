@@ -61,10 +61,12 @@ On any other exit code, use the text to find the cause, and run a trivial honest
 
 ## 4. Our own mistakes
 
-Find both:
+Find both, from people independent of the proof's authors and of you:
 
-- **An outside expert:** at least one named expert who has publicly confirmed that this exact Lean statement expresses the claim. They must be independent of the proof's authors and must not have written the statement. A serious unanswered objection prevents a PASS.
-- **A replication:** someone other than the authors and you who has run comparator, or at least two checkers, on this theorem and published the evidence.
+- **An outside expert:** at least one named expert in the claim's subject who has publicly explained that this exact Lean statement says what is claimed. They must not have written the statement.
+- **A replication:** someone who has run comparator with several independently written checkers on this theorem and published the result.
+
+Make sure each source really belongs to that person, for example through their university's website. Also search for objections. A specific one that nobody has answered with evidence prevents a PASS.
 
 ## Verdict
 
