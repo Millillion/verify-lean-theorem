@@ -11,7 +11,7 @@ Nothing is ever proven with absolute certainty, so the standard here is beyond a
 |---|---|---|
 | 1 | The statement doesn't say what is claimed | Three independent methods, with the work shown |
 | 2 | The proof relies on an extra assumption | Allowing only Lean's three standard axioms |
-| 3 | The proof is invalid | Several independent checkers, including one that is itself proven sound |
+| 3 | The proof is invalid | Several independently written checkers, including one that is itself proven sound |
 | 4 | We made a mistake | An outside expert confirms the statement, and someone else gets the same result on the proof |
 
 Check them in order and mark each one PASS (ruled out), FAIL (the doubt is real) or INCONCLUSIVE (missing evidence, a crash or a setup problem). If one fails, you can stop.
@@ -51,7 +51,7 @@ Make a new Lake project of your own, so that a fake Lean, a fake library or a bu
 
 Every proof rests on axioms. These three are the ones Lean's mathematics library is built on. Anything else is an extra assumption, including `sorry` (an unfinished proof) and `native_decide` (trusting the compiler).
 
-Run `lake update`, then `lake comparator --paranoid`. Never leave out `--paranoid`: without it, only Lean's own checker runs. With it, several independent checkers must all accept the proof, including `con-leche`, which is itself proven never to accept a contradiction.
+Run `lake update`, then `lake comparator --paranoid`. Never leave out `--paranoid`: without it, only Lean's own checker runs. With it, several independently written checkers must all accept the proof, including `con-leche`, which is itself proven never to accept a contradiction.
 
 Before running it again, delete your project's `.lake` folder. The proof's code can tamper with that folder during a run and make the next one pass.
 
