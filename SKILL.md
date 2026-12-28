@@ -34,7 +34,7 @@ One command checks both. It needs Linux with elan and bubblewrap.
 
 Make a new Lake project of your own, so that a fake Lean, a fake library or a build script in theirs can't affect the result. Put in it:
 
-- `lean-toolchain`: the official Lean release the project uses (`leanprover/lean4`). `lake comparator` needs v4.35.0 or later, so try an older project on a newer release.
+- `lean-toolchain`: an official Lean release (`leanprover/lean4`). Try the one the project uses first. Use a newer one if that has no `lake comparator`, or has a known bug that could let a false proof pass.
 - `lakefile.toml`: the official libraries the project uses, from their official repositories, and a `lean_lib` for each module below.
 - `Challenge.lean`: a statement of the claim that is correct by check 1, with `sorry` as its proof. Copy in only definitions that passed check 1, and import only official libraries.
 - The project's own `.lean` files that the proof needs. Never copy its lakefile, its `.lake` folder, or a file named like an official library, such as `Mathlib.lean`.
@@ -51,7 +51,9 @@ Make a new Lake project of your own, so that a fake Lean, a fake library or a bu
 
 Every proof rests on axioms. These three are the ones Lean's mathematics library is built on. Anything else is an extra assumption, including `sorry` (an unfinished proof) and `native_decide` (trusting the compiler).
 
-Run `lake update`, then `lake comparator --paranoid`.
+Run `lake update`, then `lake comparator --paranoid`. Never leave out `--paranoid`: without it, only Lean's own checker runs. With it, several independent checkers must all accept the proof, including `con-leche`, which is itself proven never to accept a contradiction.
+
+Before running it again, delete your project's `.lake` folder. The proof's code can tamper with that folder during a run and make the next one pass.
 
 Only exit code 0 passes. It means the proof proves exactly your statement, uses only the standard axioms, and is accepted by every checker. Never take a PASS from the printed text, which the project can fake. On any other exit code, use the text to find the cause, and run a trivial honest theorem the same way to see whether your setup is at fault.
 
