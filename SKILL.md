@@ -14,7 +14,7 @@ Nothing is ever proven with absolute certainty, so the standard here is beyond a
 | 3 | The proof is invalid | Several independently written checkers, including one that is itself proven sound |
 | 4 | We made a mistake | An outside expert confirms the statement, and someone else gets the same result on the proof |
 
-Do every step below, in order. Don't skip any.
+Do every step below. Don't skip any.
 
 Mark each check:
 
