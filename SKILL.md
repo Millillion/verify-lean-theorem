@@ -39,7 +39,7 @@ Never build or run the project's code yourself. It could be malicious. Only `lak
 - **2.3** Make a new Lake project with an official Lean release (4.35 or later), the official libraries in the versions the proof uses, and a `Challenge.lean` with the statement from check 1, every definition it needs written out in full, and `sorry` as its proof.
 - **2.4** In `comparator.json`, permit only the axioms `propext`, `Classical.choice` and `Quot.sound`.
 - **2.5** Only if the export was made with Lean before 4.35: export `Challenge.lean` with that same Lean and [lean4export](https://github.com/leanprover/lean4export), and pass it with `--challenge-from-export=<file>`. In 2.6, replace `--paranoid` with the same checkers listed under `external_kernels`, using [lean4lean](https://github.com/digama0/lean4lean) built from its nearest `arena-v` branch.
-- **2.6** Run `lake comparator --paranoid`, adding `--solution-from-export=<file>` if you have an export. It must find no other axiom. `lake comparator --help` explains the setup.
+- **2.6** Run `lake comparator --paranoid`, adding `--solution-from-export=<file>` if you have an export. It must find no other axiom. If a checker rejects the proof, that counts in check 3, not here. `lake comparator --help` explains the setup.
 
 ## Check 3: the proof is valid
 
