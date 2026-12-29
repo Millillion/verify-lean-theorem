@@ -36,7 +36,7 @@ Never build or run the project's code yourself. It could be malicious. Only `lak
 
 - **2.1** Search the web for a published export of this proof, which is one file holding the finished proof, and download it. Anyone's will do, because the checkers recheck it.
 - **2.2** If there is no export, copy the project's `.lean` files instead, but none that replace an official library.
-- **2.3** Make a new Lake project with an official Lean release (4.35 or later), the official libraries in the versions the proof uses, and a `Challenge.lean` with the statement from check 1 and `sorry` as its proof.
+- **2.3** Make a new Lake project with an official Lean release (4.35 or later), the official libraries in the versions the proof uses, and a `Challenge.lean` with the statement from check 1, every definition it needs written out in full, and `sorry` as its proof.
 - **2.4** In `comparator.json`, permit only the axioms `propext`, `Classical.choice` and `Quot.sound`.
 - **2.5** Only if the export was made with Lean before 4.35: export `Challenge.lean` with that same Lean and [lean4export](https://github.com/leanprover/lean4export), and pass it with `--challenge-from-export=<file>`. In 2.6, replace `--paranoid` with the same checkers listed under `external_kernels`, using [lean4lean](https://github.com/digama0/lean4lean) built from its nearest `arena-v` branch.
 - **2.6** Run `lake comparator --paranoid`, adding `--solution-from-export=<file>` if you have an export. It must find no other axiom. `lake comparator --help` explains the setup.
@@ -45,7 +45,7 @@ Never build or run the project's code yourself. It could be malicious. Only `lak
 
 - **3.1** In that same run, every checker must accept the proof, and the exit code must be 0. Don't trust the printed text alone, because the project can fake it.
 - **3.2** If a downloaded export was rejected, run again with the project's `.lean` files. The export may be the problem.
-- **3.3** Run a fake proof the same way, in a new folder. It must not use `sorry` or an axiom, so that the checkers themselves have to reject it.
+- **3.3** Run a fake proof the same way, in a new folder. Add it with `debug.skipKernelTC`, not `sorry` or an axiom, so that only the checkers can catch it. They must reject it.
 - **3.4** Run a simple honest proof the same way, in a new folder. It must be accepted.
 
 ## Check 4: others independently confirm the statement and the proof
