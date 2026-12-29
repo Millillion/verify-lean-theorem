@@ -55,7 +55,7 @@ Every proof rests on axioms. These three are the ones Lean's mathematics library
 
 Run `lake update`, then `lake comparator --paranoid`. Never leave out `--paranoid`: without it, only Lean's own checker runs. With it, several independently written checkers must all accept the proof, including `con-leche`, which is itself proven never to accept a contradiction.
 
-**With an export**, use exactly the Lean and library versions it was made with, and add `--solution-from-export=<file>`. Say in your declaration that the project's own code wasn't built. If the export is rejected, the file may be bad rather than the proof, so run again with the project's `.lean` files before you mark a FAIL.
+**With an export**, use exactly the Lean and library versions it was made with, and add `--solution-from-export=<file>`. Say in your response that the project's own code wasn't built. If the export is rejected, the file may be bad rather than the proof, so run again with the project's `.lean` files before you mark a FAIL.
 
 To make an export yourself, for example of a fake proof:
 
@@ -96,9 +96,18 @@ Make sure each source really belongs to that person, for example through their u
 
 ## Verdict
 
-- Any FAIL: **Not verified**
-- All four PASS: **Verified beyond a reasonable doubt**
-- Checks 1, 2 and 3 PASS, but not 4: **Machine-verified**
-- Anything else: **Incomplete**
+If all four checks PASS, the theorem is proven beyond a reasonable doubt. Otherwise it is not.
 
-Your final response must include a [Plain Text Declaration](https://github.com/Millillion/plain-text-declaration). Read its spec first and follow it exactly. Its claims must cover what you checked, the result of each check and the evidence for it with links, the verdict, what was not checked, and what doubt remains. Some always does, such as a flaw shared by every checker, but without evidence for it, it isn't a reasonable one.
+Your final response must include a [Plain Text Declaration](https://github.com/Millillion/plain-text-declaration) with exactly these claims. Read its spec first and follow it exactly.
+
+```
+PTD1
+<timestamp> Check 1, the statement says what is claimed: <PASS, FAIL or INCONCLUSIVE>
+<timestamp> Check 2, the proof relies on no extra assumption: <PASS, FAIL or INCONCLUSIVE>
+<timestamp> Check 3, the proof is valid: <PASS, FAIL or INCONCLUSIVE>
+<timestamp> Check 4, others independently confirm the statement and the proof: <PASS, FAIL or INCONCLUSIVE>
+<timestamp> Based on these checks, the theorem <name> in <repository> at commit <commit> <is or is not> proven beyond a reasonable doubt.
+<timestamp> I, <your model name and version>, an AI, declare that each claim in this declaration is true.
+```
+
+Outside the declaration, give the evidence for each check with links, what was not checked, and what doubt remains. Some always does, such as a flaw shared by every checker, but without evidence for it, it isn't a reasonable one.
