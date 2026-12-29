@@ -37,7 +37,7 @@ Methods 2 and 3 count only if they also catch a deliberately wrong version.
 - **Look for a published export first.** Building a large proof can take days, and an export is one file holding the finished proof. It doesn't matter who made it, because the checkers recheck all of it. Say in your response that the project's own code wasn't built. If the export is rejected, the file may be bad rather than the proof.
 - **Only exit code 0 passes.** The project can fake the printed text. "Rejected" can also mean that a checker ran out of memory or couldn't read the file, which is INCONCLUSIVE.
 - **Test your setup.** Run the same way, a fake proof must be rejected and a simple honest one accepted.
-- **Start every run without a `.lake` folder.** The proof's code can tamper with it and make the next run pass.
+- **Do every run in a new folder.** The proof's code can tamper with the old one and make the next run pass.
 - **Lean before 4.35 has no `lake comparator`.** A newer one can still check it if you give it both the statement and the proof as exports, made with the old Lean and [lean4export](https://github.com/leanprover/lean4export). The built-in `lean4lean` rejects those, so list the same checkers in the config yourself, with [lean4lean](https://github.com/digama0/lean4lean) built from its nearest `arena-v` branch.
 
 ## 4. Our own mistakes
