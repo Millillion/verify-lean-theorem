@@ -101,24 +101,4 @@ Make sure each source really belongs to that person, for example through their u
 - Checks 1, 2 and 3 PASS, but not 4: **Machine-verified**
 - Anything else: **Incomplete**
 
-Your answer has two parts and nothing else:
-
-1. The result in at most three plain sentences, which claim nothing that the declaration doesn't.
-2. One [Plain Text Declaration](https://github.com/Millillion/plain-text-declaration), in its own code block. Read its spec first and follow it exactly:
-
-```
-PTD1
-<timestamp> <claim>
-<timestamp> <claim>
-<timestamp> I, <your model name and version>, an AI, declare that each claim in this declaration is true.
-```
-
-The declaration's claims must cover what you checked, the result of each check and the evidence for it with links, the verdict, what was not checked, and what doubt remains. Some always does, such as a flaw shared by every checker, but without evidence for it, it isn't a reasonable one.
-
-Before you answer, save the declaration to a file and run this. It prints every line that is missing its timestamp, which is often the last one:
-
-```
-tail -n +2 <file> | grep -vE '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z .'
-```
-
-Fix those lines, then give the text of the file itself, not its name.
+Your final response must include a [Plain Text Declaration](https://github.com/Millillion/plain-text-declaration). Read its spec first and follow it exactly. Its claims must cover what you checked, the result of each check and the evidence for it with links, the verdict, what was not checked, and what doubt remains. Some always does, such as a flaw shared by every checker, but without evidence for it, it isn't a reasonable one.
