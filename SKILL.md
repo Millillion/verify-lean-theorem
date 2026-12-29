@@ -51,7 +51,7 @@ Never build or run the project's code yourself. It could be malicious. Only `lak
 ## Check 4: others independently confirm the statement and the proof
 
 - **4.1** Find a named expert in the subject who has publicly explained that this exact Lean statement says what is claimed. They must not have written the statement or the proof.
-- **4.2** Find someone else who ran comparator with several checkers on this theorem and published the result. They must not have written the proof.
+- **4.2** Find someone who ran comparator with several checkers on this theorem and published the result. They must not have written the proof, but they can be the expert from 4.1.
 - **4.3** Confirm that each source really belongs to that person.
 - **4.4** Search for objections. The evidence must answer every specific one.
 
