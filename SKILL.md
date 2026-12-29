@@ -10,7 +10,7 @@ Do every step below, in order. Don't skip any.
 Mark each check:
 
 - **PASS**: every step in it passed.
-- **FAIL**: a step found a real problem. Stop there and mark the remaining checks INCONCLUSIVE.
+- **FAIL**: a step found a real problem. Finish that check, then stop and mark the remaining checks INCONCLUSIVE.
 - **INCONCLUSIVE**: a step couldn't be finished, for example because a checker crashed or ran out of memory.
 
 Never build or run the project's code yourself. It could be malicious. Only `lake comparator` may run it, in its sandbox.
