@@ -5,6 +5,15 @@ description: An AI agent skill that verifies beyond a reasonable doubt that a Le
 
 # Verify a Lean theorem
 
+Nothing is ever proven with absolute certainty, so the standard here is beyond a reasonable doubt: evidence has ruled out every reasonable way the claim could be wrong. There are four, and any of the first three can be an honest mistake or deliberate cheating:
+
+| | Reasonable doubt | Ruled out by |
+|---|---|---|
+| 1 | The statement doesn't say what is claimed | Three independent methods, with the work shown |
+| 2 | The proof relies on an extra assumption | Allowing only Lean's three standard axioms |
+| 3 | The proof is invalid | Several independently written checkers, including one that is itself proven sound |
+| 4 | We made a mistake | An outside expert confirms the statement, and someone else gets the same result on the proof |
+
 Do every step below, in order. Don't skip any.
 
 Mark each check:
