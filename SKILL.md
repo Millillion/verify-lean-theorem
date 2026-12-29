@@ -98,7 +98,7 @@ Make sure each source really belongs to that person, for example through their u
 
 - Any FAIL: **Not verified**
 - All four PASS: **Verified beyond a reasonable doubt**
-- Only 1 to 3 PASS: **Machine-verified**
+- Checks 1, 2 and 3 PASS, but not 4: **Machine-verified**
 - Anything else: **Incomplete**
 
 Your final output must be one [Plain Text Declaration](https://github.com/Millillion/plain-text-declaration) and nothing else. Read its spec first and follow it exactly:
