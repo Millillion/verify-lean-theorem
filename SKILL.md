@@ -57,7 +57,9 @@ Never build or run the project's code yourself. It could be malicious. Only `lak
 
 ## Verdict
 
-If all four checks PASS, the theorem is proven beyond a reasonable doubt. Otherwise it is not.
+- All four checks PASS: the theorem **is proven** beyond a reasonable doubt.
+- Any check is FAIL: it **is not proven**.
+- Anything else: it **is not yet proven**.
 
 Your final response must include a [Plain Text Declaration](https://github.com/Millillion/plain-text-declaration) with exactly these claims. Read its spec first and follow it exactly.
 
@@ -67,7 +69,7 @@ PTD1
 <timestamp> Check 2, the proof relies on no extra assumption: <PASS, FAIL or INCONCLUSIVE>
 <timestamp> Check 3, the proof is valid: <PASS, FAIL or INCONCLUSIVE>
 <timestamp> Check 4, others independently confirm the statement and the proof: <PASS, FAIL or INCONCLUSIVE>
-<timestamp> Based on these checks, the theorem <name> in <repository> at commit <commit> <is or is not> proven beyond a reasonable doubt.
+<timestamp> Based on these checks, the theorem <name> in <repository> at commit <commit> <is, is not or is not yet> proven beyond a reasonable doubt.
 <timestamp> I, <your model name and version>, an AI, declare that each claim in this declaration is true.
 ```
 
