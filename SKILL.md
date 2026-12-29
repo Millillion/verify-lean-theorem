@@ -36,7 +36,7 @@ Never build or run the project's code yourself. It could be malicious. Only `lak
 
 - **3.1** In that same run, every checker must accept the proof, and the exit code must be 0. Don't trust the printed text alone, because the project can fake it.
 - **3.2** If a downloaded export was rejected, run again with the project's `.lean` files. The export may be the problem.
-- **3.3** Run a fake proof the same way, in a new folder. It must be rejected.
+- **3.3** Run a fake proof the same way, in a new folder. It must not use `sorry` or an axiom, so that the checkers themselves have to reject it.
 - **3.4** Run a simple honest proof the same way, in a new folder. It must be accepted.
 
 ## Check 4: others independently confirm the statement and the proof
