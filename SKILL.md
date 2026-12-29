@@ -101,7 +101,10 @@ Make sure each source really belongs to that person, for example through their u
 - Checks 1, 2 and 3 PASS, but not 4: **Machine-verified**
 - Anything else: **Incomplete**
 
-Your final output must be one [Plain Text Declaration](https://github.com/Millillion/plain-text-declaration) and nothing else. Read its spec first and follow it exactly:
+Your answer has two parts and nothing else:
+
+1. The result in at most three plain sentences, which claim nothing that the declaration doesn't.
+2. One [Plain Text Declaration](https://github.com/Millillion/plain-text-declaration), in its own code block. Read its spec first and follow it exactly:
 
 ```
 PTD1
@@ -110,9 +113,7 @@ PTD1
 <timestamp> I, <your model name and version>, an AI, declare that each claim in this declaration is true.
 ```
 
-Take each timestamp from the computer's clock (`date -u +%Y-%m-%dT%H:%M:%SZ`) and never make one up. Several lines can share one.
-
-Its claims must cover what you checked, the result of each check and the evidence for it with links, the verdict, what was not checked, and what doubt remains. Some always does, such as a flaw shared by every checker, but without evidence for it, it isn't a reasonable one.
+The declaration's claims must cover what you checked, the result of each check and the evidence for it with links, the verdict, what was not checked, and what doubt remains. Some always does, such as a flaw shared by every checker, but without evidence for it, it isn't a reasonable one.
 
 Before you answer, save the declaration to a file and run this. It prints every line that is missing its timestamp, which is often the last one:
 
@@ -120,4 +121,4 @@ Before you answer, save the declaration to a file and run this. It prints every 
 tail -n +2 <file> | grep -vE '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z .'
 ```
 
-Fix those lines, then answer with the text of the file itself. Your answer starts with `PTD1` and ends with the closing claim, with no summary, file name or note before or after it.
+Fix those lines, then give the text of the file itself, not its name.
