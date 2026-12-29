@@ -55,7 +55,7 @@ Every proof rests on axioms. These three are the ones Lean's mathematics library
 
 Run `lake update`, then `lake comparator --paranoid`. Never leave out `--paranoid`: without it, only Lean's own checker runs. With it, several independently written checkers must all accept the proof, including `con-leche`, which is itself proven never to accept a contradiction.
 
-**With an export**, use exactly the Lean and library versions it was made with, and add `--solution-from-export=<file>`. Say in the report that the project's own code wasn't built. If the export is rejected, the file may be bad rather than the proof, so run again with the project's `.lean` files before you mark a FAIL.
+**With an export**, use exactly the Lean and library versions it was made with, and add `--solution-from-export=<file>`. Say in your declaration that the project's own code wasn't built. If the export is rejected, the file may be bad rather than the proof, so run again with the project's `.lean` files before you mark a FAIL.
 
 To make an export yourself, for example of a fake proof:
 
@@ -101,4 +101,23 @@ Make sure each source really belongs to that person, for example through their u
 - Only 1 to 3 PASS: **Machine-verified**
 - Anything else: **Incomplete**
 
-Report the verdict, the evidence for each check with links, what was not checked, and what doubt remains. Some always does, such as a flaw shared by every checker, but without evidence for it, it isn't a reasonable one.
+Your final output must be one [Plain Text Declaration](https://github.com/Millillion/plain-text-declaration) and nothing else. Read its spec first and follow it exactly:
+
+```
+PTD1
+<timestamp> <claim>
+<timestamp> <claim>
+<timestamp> I, <your model name and version>, an AI, declare that each claim in this declaration is true.
+```
+
+Take each timestamp from the computer's clock (`date -u +%Y-%m-%dT%H:%M:%SZ`) and never make one up. Several lines can share one.
+
+Its claims must cover what you checked, the result of each check and the evidence for it with links, the verdict, what was not checked, and what doubt remains. Some always does, such as a flaw shared by every checker, but without evidence for it, it isn't a reasonable one.
+
+Before you answer, save the declaration to a file and run this. It prints every line that is missing its timestamp, which is often the last one:
+
+```
+tail -n +2 <file> | grep -vE '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z .'
+```
+
+Fix those lines, then answer with the text of the file itself. Your answer starts with `PTD1` and ends with the closing claim, with no summary, file name or note before or after it.
