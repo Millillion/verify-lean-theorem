@@ -32,12 +32,14 @@ Try methods 2 and 3 on a deliberately wrong version too. A method that doesn't c
 
 One command checks both. It needs Linux with elan and bubblewrap.
 
+Building a large proof can take days, so first search for a published export of it: one file holding the finished proof, often hosted by whoever replicated it. You don't need to trust where it came from, because the checkers recheck all of it.
+
 Make a new Lake project of your own, so that a fake Lean, a fake library or a build script in theirs can't affect the result. Put in it:
 
 - `lean-toolchain`: an official Lean release (`leanprover/lean4`). Try the one the project uses first. Use a newer one if that has no `lake comparator`, or has a known bug that could let a false proof pass.
 - `lakefile.toml`: the official libraries the project uses, from their official repositories, and a `lean_lib` for each module below.
 - `Challenge.lean`: a statement of the claim that is correct by check 1, with `sorry` as its proof. Copy in only definitions that passed check 1, and import only official libraries.
-- The project's own `.lean` files that the proof needs. Never copy its lakefile, its `.lake` folder, or a file named like an official library, such as `Mathlib.lean`.
+- The project's own `.lean` files that the proof needs, unless you have an export. Never copy its lakefile, its `.lake` folder, or a file named like an official library, such as `Mathlib.lean`.
 - `comparator.json`:
 
 ```json
@@ -53,11 +55,35 @@ Every proof rests on axioms. These three are the ones Lean's mathematics library
 
 Run `lake update`, then `lake comparator --paranoid`. Never leave out `--paranoid`: without it, only Lean's own checker runs. With it, several independently written checkers must all accept the proof, including `con-leche`, which is itself proven never to accept a contradiction.
 
+**With an export**, use exactly the Lean and library versions it was made with, and add `--solution-from-export=<file>`. Say in the report that the project's own code wasn't built. If the export is rejected, the file may be bad rather than the proof, so run again with the project's `.lean` files before you mark a FAIL.
+
+To make an export yourself, for example of a fake proof:
+
+```
+lake env leanexport <module> -- <theorem> propext Classical.choice Quot.sound Quot Quot.mk Quot.lift Quot.ind Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce Nat String String.mk Char optParam autoParam semiOutParam outParam > <file>
+```
+
+**With an export from Lean before 4.35**, which has no `lake comparator`, use two projects:
+
+1. In one with the old Lean, build `Challenge.lean` and export it as above, but with [lean4export](https://github.com/leanprover/lean4export) instead of `leanexport`. Take its nearest tag and build it with exactly the old version.
+2. In the other, run Lean 4.37.1's comparator, and add `--challenge-from-export=<file>` too.
+3. Only here, replace `--paranoid` with the same checkers listed in `comparator.json`, because the built-in `lean4lean` rejects even honest exports from older versions. Build [lean4lean](https://github.com/digama0/lean4lean) from its nearest `arena-v<version>` branch. The rest are in Lean 4.37.1's `bin` folder.
+
+```json
+"external_kernels": {
+  "Lean paranoid": ["<path>/leanchecker-paranoid", "--silent", "--from-export"],
+  "lean4lean": ["<path>/lean4lean", "--import"],
+  "nanoda": ["<path>/nanoda_bin"],
+  "con-leche": ["<path>/con-leche"],
+  "con-ron": ["<path>/con-ron"]
+}
+```
+
 Before running it again, delete your project's `.lake` folder. The proof's code can tamper with that folder during a run and make the next one pass.
 
-Only exit code 0 passes. It means the proof proves exactly your statement, uses only the standard axioms, and is accepted by every checker. Never take a PASS from the printed text, which the project can fake. Before you trust a PASS, run a fake proof the same way and make sure it fails. Piping the output into a log, for example, can turn a rejection into exit code 0.
+Only exit code 0 passes. It means the proof proves exactly your statement, uses only the standard axioms, and is accepted by every checker. Never take a PASS from the printed text, which the project can fake. Before you trust a PASS, run a fake proof the same way and make sure the checkers reject it. Piping the output into a log, for example, can turn a rejection into exit code 0.
 
-On any other exit code, use the text to find the cause, and run a trivial honest theorem the same way to see whether your setup is at fault.
+On any other exit code, use the text to find the cause. Comparator also says "rejected" when a checker ran out of memory or couldn't read the file, which is INCONCLUSIVE, not a FAIL. Run a trivial honest theorem the same way to see whether your setup is at fault.
 
 ## 4. Our own mistakes
 
