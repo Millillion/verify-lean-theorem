@@ -5,49 +5,46 @@ description: An AI agent skill that verifies beyond a reasonable doubt that a Le
 
 # Verify a Lean theorem
 
-Nothing is ever proven with absolute certainty, so the standard here is beyond a reasonable doubt: evidence has ruled out every reasonable way the claim could be wrong. There are four, and any of the first three can be an honest mistake or deliberate cheating:
+Do every step below, in order. Don't skip any.
 
-| | Reasonable doubt | Ruled out by |
-|---|---|---|
-| 1 | The statement doesn't say what is claimed | Three independent methods, with the work shown |
-| 2 | The proof relies on an extra assumption | Allowing only Lean's three standard axioms |
-| 3 | The proof is invalid | Several independently written checkers, including one that is itself proven sound |
-| 4 | We made a mistake | An outside expert confirms the statement, and someone else gets the same result on the proof |
+Mark each check:
 
-Check them in order and mark each one PASS (ruled out), FAIL (the doubt is real) or INCONCLUSIVE (missing evidence, a crash or a setup problem). If one fails, you can stop. How you do each check is up to you. The evidence is what counts.
+- **PASS**: every step in it passed.
+- **FAIL**: a step found a real problem. Stop there and mark the remaining checks INCONCLUSIVE.
+- **INCONCLUSIVE**: a step couldn't be finished, for example because a checker crashed or ran out of memory.
 
-Assume the project is trying to fool you, for example with a redefined symbol, a hidden axiom, a fake library or a proof that tricks a checker. Reading it is safe, but building or importing it runs its code, so do that only through `lake comparator`, which uses a sandbox. Read any code before you copy it into a file of your own.
+Never build or run the project's code yourself. It could be malicious. Only `lake comparator` may run it, in its sandbox.
 
-## 1. The statement
+## Check 1: the statement says what is claimed
 
-Quote the claim from an authoritative source. Then show in three independent ways that the Lean statement says the same thing:
+- **1.1** Quote the claim from an authoritative source.
+- **1.2** Read the Lean statement and everything it uses, down to the official libraries. It must say the same as the claim.
+- **1.3** Test the statement in Lean, in a file of your own. Its hypotheses must be possible, known consequences must follow from it, and its definitions must give known values.
+- **1.4** Give a fresh agent only the Lean, without comments or telling names, and ask what it says. The answer must match the claim.
+- **1.5** Repeat 1.3 and 1.4 with a deliberately wrong statement. Both must catch it.
 
-1. **Read it**, all the way down to official library definitions.
-2. **Test it** in Lean: its hypotheses can all be true at once, known consequences follow from it, and its definitions give known values.
-3. **Have it read blind** by a fresh agent that gets only the Lean, without comments or telling names, and says what it means.
+## Check 2: the proof relies on no extra assumption
 
-Methods 2 and 3 count only if they also catch a deliberately wrong version.
+- **2.1** Search the web for a published export of this proof, which is one file holding the finished proof, and download it. Anyone's will do, because the checkers recheck it.
+- **2.2** If there is no export, copy the project's `.lean` files instead, but none that replace an official library.
+- **2.3** Make a new Lake project with an official Lean release (4.35 or later), the official libraries in the versions the proof uses, and a `Challenge.lean` with the statement from check 1 and `sorry` as its proof.
+- **2.4** In `comparator.json`, permit only the axioms `propext`, `Classical.choice` and `Quot.sound`.
+- **2.5** Only if the export was made with Lean before 4.35: export `Challenge.lean` with that same Lean and [lean4export](https://github.com/leanprover/lean4export), and pass it with `--challenge-from-export=<file>`. In 2.6, replace `--paranoid` with the same checkers listed under `external_kernels`, using [lean4lean](https://github.com/digama0/lean4lean) built from its nearest `arena-v` branch.
+- **2.6** Run `lake comparator --paranoid`, adding `--solution-from-export=<file>` if you have an export. It must find no other axiom. `lake comparator --help` explains the setup.
 
-## 2 and 3. The proof
+## Check 3: the proof is valid
 
-`lake comparator --paranoid` checks both, and `lake comparator --help` explains how to use it. It passes only if the proof proves exactly your statement, uses only the axioms you allow, and is accepted by several independently written checkers, including `con-leche`, which is itself proven never to accept a contradiction.
+- **3.1** In that same run, every checker must accept the proof, and the exit code must be 0. Don't trust the printed text alone, because the project can fake it.
+- **3.2** If a downloaded export was rejected, run again with the project's `.lean` files. The export may be the problem.
+- **3.3** Run a fake proof the same way, in a new folder. It must be rejected.
+- **3.4** Run a simple honest proof the same way, in a new folder. It must be accepted.
 
-- **Trust nothing from the project.** Use a Lake project of your own, with an official Lean release that has no known soundness bug, official libraries, and your own copy of the statement from check 1. Take only the proof's `.lean` files from theirs, and none that would replace an official library.
-- **Allow only Lean's three standard axioms:** `propext`, `Classical.choice` and `Quot.sound`. Anything else is an extra assumption, including `sorry` (an unfinished proof) and `native_decide` (trusting the compiler).
-- **Look for a published export first.** Building a large proof can take days, and an export is one file holding the finished proof. It doesn't matter who made it, because the checkers recheck all of it. Say in your response that the project's own code wasn't built. If the export is rejected, the file may be bad rather than the proof.
-- **Only exit code 0 passes.** The project can fake the printed text. "Rejected" can also mean that a checker ran out of memory or couldn't read the file, which is INCONCLUSIVE.
-- **Test your setup.** Run the same way, a fake proof must be rejected and a simple honest one accepted.
-- **Do every run in a new folder.** The proof's code can tamper with the old one and make the next run pass.
-- **Lean before 4.35 has no `lake comparator`.** A newer one can still check it if you give it both the statement and the proof as exports, made with the old Lean and [lean4export](https://github.com/leanprover/lean4export). The built-in `lean4lean` rejects those, so list the same checkers in the config yourself, with [lean4lean](https://github.com/digama0/lean4lean) built from its nearest `arena-v` branch.
+## Check 4: others independently confirm the statement and the proof
 
-## 4. Our own mistakes
-
-Find both, from people independent of the proof's authors and of you, and make sure each source really belongs to that person:
-
-- **An outside expert:** a named expert in the claim's subject who didn't write the Lean statement and has publicly explained that this exact statement says what is claimed.
-- **A replication:** someone who has run comparator with several independently written checkers on this theorem and published the result.
-
-Also search for objections. A specific one that the evidence doesn't answer prevents a PASS.
+- **4.1** Find a named expert in the subject who has publicly explained that this exact Lean statement says what is claimed. They must not have written the statement or the proof.
+- **4.2** Find someone else who ran comparator with several checkers on this theorem and published the result. They must not have written the proof.
+- **4.3** Confirm that each source really belongs to that person.
+- **4.4** Search for objections. The evidence must answer every specific one.
 
 ## Verdict
 
@@ -65,4 +62,4 @@ PTD1
 <timestamp> I, <your model name and version>, an AI, declare that each claim in this declaration is true.
 ```
 
-Outside the declaration, give the evidence for each check with links, what was not checked, and what doubt remains. Some always does, such as a flaw shared by every checker, but without evidence for it, it isn't a reasonable one.
+Outside the declaration, give the evidence for every step by its number, with links, and say what doubt remains.
