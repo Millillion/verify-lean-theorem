@@ -85,13 +85,15 @@ If there is no repository, replace `in <repository> at commit <commit>` with one
 - If the file is on the web: `in the file at <URL> with SHA-256 <hash>`
 - Otherwise: `in the file with SHA-256 <hash>`
 
-**The `.md` file** is the report. Write it in plain words, in any form you like, but it must include:
+**The `.md` file** is the report. Make it irreducibly simple: plain words, short sentences, and only what a reader needs to judge the verdict. When you have a draft, go through it line by line and delete everything that could go without weakening the evidence. Padding wastes the reader's time and hides what matters.
+
+Use any form you like, but it must include:
 
 - the claim in plain words
 - the verdict, in the same words as the `.ptd` file
 - the theorem's name, where to find it, and its versions of Lean and Mathlib
 - the Lean statement, or a link to it if it's too long to quote
-- the evidence for every step by its number, with links, and the reason if a step wasn't needed or couldn't be finished
+- the evidence for every step by its number, in a line or two where possible, with links, and the reason if a step wasn't needed or couldn't be finished
 - what doubt remains
 - that an AI wrote it, and which one
 
