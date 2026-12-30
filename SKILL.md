@@ -39,7 +39,7 @@ Never build or run the project's code yourself. It could be malicious. Only `lak
 - **2.3** Make a new Lake project with an official Lean release (4.35 or later), the official libraries in the versions the proof uses, and a `Challenge.lean` with the statement from check 1, every definition it needs written out in full, and `sorry` as its proof.
 - **2.4** In `comparator.json`, permit only the axioms `propext`, `Classical.choice` and `Quot.sound`.
 - **2.5** Only if the export was made with Lean before 4.35: export `Challenge.lean` with that same Lean and [lean4export](https://github.com/leanprover/lean4export), and pass it with `--challenge-from-export=<file>`. In 2.6, replace `--paranoid` with the same checkers listed under `external_kernels`, using [lean4lean](https://github.com/digama0/lean4lean) built from its nearest `arena-v` branch.
-- **2.6** Run `lake comparator --paranoid`, adding `--solution-from-export=<file>` if you have an export. It must find no other axiom. If a checker rejects the proof, that counts in check 3, not here. `lake comparator --help` explains the setup.
+- **2.6** Run `lake comparator --paranoid`, adding `--solution-from-export=<file>` if you have an export. It must find that the proof proves exactly your statement and uses no other axiom. It does both before any checker runs, so check 2 can pass even if check 3 can't finish. If a checker rejects the proof, that counts in check 3, not here. `lake comparator --help` explains the setup.
 
 ## Check 3: the proof is valid
 
@@ -57,9 +57,12 @@ Never build or run the project's code yourself. It could be malicious. Only `lak
 
 ## Verdict
 
-- All four checks PASS: the theorem **is proven** beyond a reasonable doubt.
-- Any check is FAIL: it **is not proven**.
-- Anything else: it **is not yet proven**.
+The verdict is the first of these that fits:
+
+- All four checks PASS: the theorem **is proven beyond a reasonable doubt**.
+- Any check is FAIL: it **is not proven beyond a reasonable doubt**.
+- Checks 1 and 2 PASS, and at least one checker accepted the proof: it **is supported by clear and convincing evidence, but is not yet proven beyond a reasonable doubt**.
+- Anything else: it **is not yet proven beyond a reasonable doubt**.
 
 Your final response must include a [Plain Text Declaration](https://github.com/Millillion/plain-text-declaration) with exactly these claims. Read its spec first and follow it exactly.
 
@@ -69,7 +72,7 @@ PTD1
 <timestamp> Check 2, the proof relies on no extra assumption: <PASS, FAIL or INCONCLUSIVE>
 <timestamp> Check 3, the proof is valid: <PASS, FAIL or INCONCLUSIVE>
 <timestamp> Check 4, others independently confirm the statement and the proof: <PASS, FAIL or INCONCLUSIVE>
-<timestamp> Based on these checks, the theorem <name> in <repository> at commit <commit> <is, is not or is not yet> proven beyond a reasonable doubt.
+<timestamp> Based on these checks, the theorem <name> in <repository> at commit <commit> <verdict, in the exact words in bold above>.
 <timestamp> I, <your model name and version>, an AI, declare that each claim in this declaration is true.
 ```
 
