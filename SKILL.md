@@ -87,18 +87,14 @@ If there is no repository, replace `in <repository> at commit <commit>` with one
 
 If you checked the proof with a patch, add `, with the patch <URL> (sha256 <hash>) applied,` after the commit.
 
-**The `.md` file** is the report. Make it irreducibly simple: plain words, short sentences, and only what a reader needs to judge the verdict. When you have a draft, go through it line by line and delete everything that could go without weakening the evidence. Never cut a fact that counts against the verdict. Padding wastes the reader's time and hides what matters.
+**The `.md` file** is the report. Make it irreducibly simple: everything a reader needs to judge the verdict, in plain words, and nothing more. It must include:
 
-Use any form you like, but it must include:
-
-- the claim in plain words
+- the claim
 - the verdict, in the same words as the `.ptd` file
 - the theorem's name, where to find it, and its versions of Lean and Mathlib
 - the Lean statement, or a link to it if it's too long to quote
-- the evidence for every step by its number, in a line or two where possible, with links, and the reason if a step wasn't needed or couldn't be finished
+- the evidence for each step by its number, with links, or why it wasn't needed or couldn't be finished
 - what doubt remains
 - that an AI wrote it, and which one
-
-The report must make sense by itself, so don't point to files its readers can't open.
 
 If you checked more than one version of a proof, write one `.ptd` file for each, such as `strong-bsd-patched.ptd`, and cover them all in one report.
