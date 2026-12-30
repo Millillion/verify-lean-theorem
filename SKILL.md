@@ -51,7 +51,7 @@ Never build or run the project's code yourself. It could be malicious. Only `lak
 ## Check 4: independent humans confirm the statement and the proof
 
 - **4.1** Find a named human expert in the subject who has publicly explained that this Lean statement, or an equivalent one, says what is claimed. They must not have written the statement or the proof. If it is an equivalent one, prove in Lean that the two are equivalent, without using the proof you are checking.
-- **4.2** Find a named human who ran comparator with several checkers on this theorem and published the result. They may have used AI to run it. They must not have written the proof, but they can be the expert from 4.1.
+- **4.2** Find a named human who ran comparator with several checkers on this theorem and published that the checkers accepted the proof. The human may have used AI to run it. They must not have written the proof, but they can be the expert from 4.1.
 - **4.3** Confirm that each source really belongs to that person.
 - **4.4** Search for objections. The evidence must answer every specific one.
 
