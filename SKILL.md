@@ -45,7 +45,7 @@ Never build or run the project's code yourself. It could be malicious. Only `lak
 
 - **3.1** In that same run, every checker must accept the proof, and the exit code must be 0. Don't trust the printed text alone, because the project can fake it.
 - **3.2** If a downloaded export was rejected, run again with the project's `.lean` files. The export may be the problem.
-- **3.3** Run a fake proof the same way, in a new folder. Add it with `debug.skipKernelTC`, not `sorry` or an axiom, so that only the checkers can catch it. They must reject it. A checker's acceptance of the real proof counts only if it rejected this fake one.
+- **3.3** Run a fake proof the same way, in a new folder. Add it with `debug.skipKernelTC`, not `sorry` or an axiom, so that only the checkers can catch it. They must reject it. If a checker accepts it, treat that checker as unfinished: its answer on the real proof doesn't count.
 - **3.4** Run a simple honest proof the same way, in a new folder. It must be accepted.
 
 ## Check 4: others independently confirm the statement and the proof
