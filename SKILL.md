@@ -85,6 +85,8 @@ If there is no repository, replace `in <repository> at commit <commit>` with one
 - If the file is on the web: `in the file at <URL> with SHA-256 <hash>`
 - Otherwise: `in the file with SHA-256 <hash>`
 
+If you checked the proof with a patch, add `, with the patch <URL> (sha256 <hash>) applied,` after the commit.
+
 **The `.md` file** is the report. Make it irreducibly simple: plain words, short sentences, and only what a reader needs to judge the verdict. When you have a draft, go through it line by line and delete everything that could go without weakening the evidence. Padding wastes the reader's time and hides what matters.
 
 Use any form you like, but it must include:
@@ -99,4 +101,4 @@ Use any form you like, but it must include:
 
 The report must make sense by itself, so don't point to files its readers can't open.
 
-If you checked more than one version of a proof, write one `.ptd` file for each and cover them all in one report.
+If you checked more than one version of a proof, write one `.ptd` file for each, such as `strong-bsd-patched.ptd`, and cover them all in one report.
