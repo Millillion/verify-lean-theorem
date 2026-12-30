@@ -10,7 +10,7 @@ Nothing is ever proven with absolute certainty, so the standard here is beyond a
 | | Reasonable doubt | Ruled out by |
 |---|---|---|
 | 1 | The statement doesn't say what is claimed | Three independent methods, with the work shown |
-| 2 | The proof relies on an extra assumption | Allowing only Lean's three standard axioms |
+| 2 | The proof proves something else, or relies on an extra assumption | Comparing the two statements, and allowing only Lean's three standard axioms |
 | 3 | The proof is invalid | Several independently written checkers, including one that is itself proven sound |
 | 4 | We made a mistake | An outside expert confirms the statement, and someone else gets the same result on the proof |
 
@@ -32,7 +32,7 @@ Never build or run the project's code yourself. It could be malicious. Only `lak
 - **1.4** Give a fresh agent only the Lean, without comments or telling names, and ask what it says. The answer must match the claim.
 - **1.5** Repeat 1.3 and 1.4 with a deliberately wrong statement. Both must catch it.
 
-## Check 2: the proof relies on no extra assumption
+## Check 2: the proof proves that statement with no extra assumption
 
 - **2.1** Search the web for a published export of this proof, which is one file holding the finished proof, and download it. Anyone's will do, because the checkers recheck it.
 - **2.2** If there is no export, copy the project's `.lean` files instead, but none that replace an official library.
@@ -45,7 +45,7 @@ Never build or run the project's code yourself. It could be malicious. Only `lak
 
 - **3.1** In that same run, every checker must accept the proof, and the exit code must be 0. Don't trust the printed text alone, because the project can fake it.
 - **3.2** If a downloaded export was rejected, run again with the project's `.lean` files. The export may be the problem.
-- **3.3** Run a fake proof the same way, in a new folder. Add it with `debug.skipKernelTC`, not `sorry` or an axiom, so that only the checkers can catch it. They must reject it.
+- **3.3** Run a fake proof the same way, in a new folder. Add it with `debug.skipKernelTC`, not `sorry` or an axiom, so that only the checkers can catch it. They must reject it. A checker's acceptance of the real proof counts only if it rejected this fake one.
 - **3.4** Run a simple honest proof the same way, in a new folder. It must be accepted.
 
 ## Check 4: others independently confirm the statement and the proof
@@ -69,8 +69,8 @@ Your final response must include a [Plain Text Declaration](https://github.com/M
 ```
 PTD1
 <timestamp> Check 1, the statement says what is claimed: <PASS, FAIL or INCONCLUSIVE>
-<timestamp> Check 2, the proof relies on no extra assumption: <PASS, FAIL or INCONCLUSIVE>
-<timestamp> Check 3, the proof is valid: <PASS, FAIL or INCONCLUSIVE>
+<timestamp> Check 2, the proof proves that statement with no extra assumption: <PASS, FAIL or INCONCLUSIVE>
+<timestamp> Check 3, the proof is valid: <PASS, FAIL or INCONCLUSIVE>, accepted by <number> of <total> checkers
 <timestamp> Check 4, others independently confirm the statement and the proof: <PASS, FAIL or INCONCLUSIVE>
 <timestamp> Based on these checks, the theorem <name> in <repository> at commit <commit> <verdict, in the exact words in bold above>.
 <timestamp> I, <your model name and version>, an AI, declare that each claim in this declaration is true.
