@@ -27,9 +27,9 @@ Never build or run the project's code yourself. It could be malicious. Only `lak
 ## Check 1: the statement says what is claimed
 
 - **1.1** Quote the claim from an authoritative source.
-- **1.2** Read the Lean statement and everything it uses, down to the official libraries. It must say the same as the claim.
+- **1.2** Read the Lean statement and everything it uses, down to the official libraries, including its numbers and symbols, which a project can redefine. It must say the same as the claim.
 - **1.3** Test the statement in Lean, in a file of your own. Its hypotheses must be possible, known consequences must follow from it, and its definitions must give known values.
-- **1.4** Give a fresh agent only the Lean, without comments or telling names, and ask what it says. The answer must match the claim.
+- **1.4** Give a fresh agent only the Lean, without comments or telling names, and ask what it says. It must not see this conversation, your notes or any other hint, so first ask it what else it can see. The answer must match the claim.
 - **1.5** Repeat 1.3 and 1.4 with a deliberately wrong statement. Both must catch it.
 
 ## Check 2: the proof proves that statement with no extra assumption
@@ -39,7 +39,7 @@ Never build or run the project's code yourself. It could be malicious. Only `lak
 - **2.3** Make a new Lake project with an official Lean release (4.35 or later), the official libraries in the versions the proof uses, and a `Challenge.lean` with the statement from check 1, every definition it needs written out in full, and `sorry` as its proof.
 - **2.4** In `comparator.json`, permit only the axioms `propext`, `Classical.choice` and `Quot.sound`.
 - **2.5** Only if the export was made with Lean before 4.35: export `Challenge.lean` with that same Lean and [lean4export](https://github.com/leanprover/lean4export), and pass it with `--challenge-from-export=<file>`. In 2.6, replace `--paranoid` with the same checkers listed under `external_kernels`, using [lean4lean](https://github.com/digama0/lean4lean) built from its nearest `arena-v` branch.
-- **2.6** Run `lake comparator --paranoid`, adding `--solution-from-export=<file>` if you have an export. It must find that the proof proves exactly your statement and uses no other axiom. It does both before any checker runs, so check 2 can pass even if check 3 can't finish. If a checker rejects the proof, that counts in check 3, not here. `lake comparator --help` explains the setup.
+- **2.6** Run `lake comparator --paranoid`, adding `--solution-from-export=<file>` if you have an export. It must find that the proof proves exactly your statement and uses no other axiom. If the statements don't match, find out why. Fix `Challenge.lean` only if Lean proves that your new wording and your old one are equivalent. Any other difference is a FAIL. Comparator does both before any checker runs, so check 2 can pass even if check 3 can't finish. If a checker rejects the proof, that counts in check 3, not here. `lake comparator --help` explains the setup.
 
 ## Check 3: the proof is valid
 
@@ -75,5 +75,7 @@ PTD1
 <timestamp> Based on these checks, the theorem <name> in <repository> at commit <commit> <verdict, in the exact words in bold above>.
 <timestamp> I, <your model name and version>, an AI, declare that each claim in this declaration is true.
 ```
+
+If there is no repository and commit, write `in the file with SHA-256 <hash>` instead.
 
 Outside the declaration, give the evidence for every step by its number, with links, and say what doubt remains.
