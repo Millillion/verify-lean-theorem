@@ -12,7 +12,7 @@ Nothing is ever proven with absolute certainty, so the standard here is beyond a
 | 1 | The statement doesn't say what is claimed | Three independent methods, with the work shown |
 | 2 | The proof proves something else, or relies on an extra assumption | Comparing the two statements, and allowing only Lean's three standard axioms |
 | 3 | The proof is invalid | Several independently written checkers, including one that is itself proven sound |
-| 4 | We made a mistake | An outside expert confirms the statement, and someone else gets the same result on the proof |
+| 4 | We made a mistake | An outside human expert confirms the statement, and an outside human gets the same result on the proof |
 
 Do every step below. Don't skip any.
 
@@ -48,10 +48,10 @@ Never build or run the project's code yourself. It could be malicious. Only `lak
 - **3.3** Run a fake proof the same way, in a new folder. Add it with `debug.skipKernelTC`, not `sorry` or an axiom, so that only the checkers can catch it. They must reject it. If a checker accepts it, treat that checker as unfinished: its answer on the real proof doesn't count.
 - **3.4** Run a simple honest proof the same way, in a new folder. It must be accepted.
 
-## Check 4: others independently confirm the statement and the proof
+## Check 4: independent humans confirm the statement and the proof
 
-- **4.1** Find a named expert in the subject who has publicly explained that this Lean statement, or an equivalent one, says what is claimed. They must not have written the statement or the proof. If it is an equivalent one, prove in Lean that the two are equivalent, without using the proof you are checking.
-- **4.2** Find someone who ran comparator with several checkers on this theorem and published the result. They must not have written the proof, but they can be the expert from 4.1.
+- **4.1** Find a named human expert in the subject who has publicly explained that this Lean statement, or an equivalent one, says what is claimed. They must not have written the statement or the proof. If it is an equivalent one, prove in Lean that the two are equivalent, without using the proof you are checking.
+- **4.2** Find a named human who ran comparator with several checkers on this theorem and published the result. They may have used AI to run it. They must not have written the proof, but they can be the expert from 4.1.
 - **4.3** Confirm that each source really belongs to that person.
 - **4.4** Search for objections. The evidence must answer every specific one.
 
@@ -71,7 +71,7 @@ PTD1
 <timestamp> Check 1, the statement says what is claimed: <PASS, FAIL or INCONCLUSIVE>
 <timestamp> Check 2, the proof proves that statement with no extra assumption: <PASS, FAIL or INCONCLUSIVE>
 <timestamp> Check 3, the proof is valid: <PASS, FAIL or INCONCLUSIVE>, accepted by <number> of <total> checkers
-<timestamp> Check 4, others independently confirm the statement and the proof: <PASS, FAIL or INCONCLUSIVE>
+<timestamp> Check 4, independent humans confirm the statement and the proof: <PASS, FAIL or INCONCLUSIVE>
 <timestamp> Based on these checks, the theorem <name> in <repository> at commit <commit> <verdict, in the exact words in bold above>.
 <timestamp> I, <your model name and version>, an AI, declare that each claim in this declaration is true.
 ```
