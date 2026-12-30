@@ -64,7 +64,11 @@ The verdict is the first of these that fits:
 - Checks 1 and 2 PASS, and at least one checker accepted the proof: it **is supported by clear and convincing evidence, but is not yet proven beyond a reasonable doubt**.
 - Anything else: it **is not yet proven beyond a reasonable doubt**.
 
-Your final response must include a [Plain Text Declaration](https://github.com/Millillion/plain-text-declaration) with exactly these claims. Read its spec first and follow it exactly.
+## Output
+
+Write two files, named after the theorem, such as `weak-bsd.ptd` and `weak-bsd.md`.
+
+**The `.ptd` file** holds the result: one [Plain Text Declaration](https://github.com/Millillion/plain-text-declaration) with exactly these claims, and nothing else. Read its spec first and follow it exactly.
 
 ```
 PTD1
@@ -81,4 +85,16 @@ If there is no repository, replace `in <repository> at commit <commit>` with one
 - If the file is on the web: `in the file at <URL> with SHA-256 <hash>`
 - Otherwise: `in the file with SHA-256 <hash>`
 
-Outside the declaration, give the evidence for every step by its number, with links, and say what doubt remains.
+**The `.md` file** is the report. Write it in plain words, in any form you like, but it must include:
+
+- the claim in plain words
+- the verdict, in the same words as the `.ptd` file
+- the theorem's name, where to find it, and its versions of Lean and Mathlib
+- the Lean statement, or a link to it if it's too long to quote
+- the evidence for every step by its number, with links, and the reason if a step wasn't needed or couldn't be finished
+- what doubt remains
+- that an AI wrote it, and which one
+
+The report must make sense by itself, so don't point to files its readers can't open.
+
+If you checked more than one version of a proof, write one `.ptd` file for each and cover them all in one report.
