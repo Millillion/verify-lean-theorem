@@ -87,7 +87,7 @@ If there is no repository, replace `in <repository> at commit <commit>` with one
 
 If you checked the proof with a patch, add `, with the patch <URL> (sha256 <hash>) applied,` after the commit.
 
-**The `.md` file** is the report. Make it irreducibly simple: plain words, short sentences, and only what a reader needs to judge the verdict. When you have a draft, go through it line by line and delete everything that could go without weakening the evidence. Padding wastes the reader's time and hides what matters.
+**The `.md` file** is the report. Make it irreducibly simple: plain words, short sentences, and only what a reader needs to judge the verdict. When you have a draft, go through it line by line and delete everything that could go without weakening the evidence. Never cut a fact that counts against the verdict. Padding wastes the reader's time and hides what matters.
 
 Use any form you like, but it must include:
 
