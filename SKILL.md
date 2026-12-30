@@ -20,7 +20,7 @@ Mark each check:
 
 - **PASS**: every step in it passed.
 - **FAIL**: a step found a real problem. Finish that check, then stop and mark the remaining checks INCONCLUSIVE.
-- **INCONCLUSIVE**: a step couldn't be finished, for example because a checker crashed or ran out of memory.
+- **INCONCLUSIVE**: a step couldn't be finished, for example because a checker ran out of memory or no outside expert was found.
 
 Never build or run the project's code yourself. It could be malicious. Only `lake comparator` may run it, in its sandbox.
 
