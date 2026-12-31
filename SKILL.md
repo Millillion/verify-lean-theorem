@@ -26,7 +26,7 @@ Never build or run the project's code yourself. It could be malicious. Only `lak
 
 ## Check 1: the statement says what is claimed
 
-- **1.1** Quote the claim from an authoritative source.
+- **1.1** Quote the claim from an authoritative source. If the theorem makes several claims, quote them all.
 - **1.2** Read the Lean statement and everything it uses, down to the official libraries, including its numbers and symbols, which a project can redefine. It must say the same as the claim.
 - **1.3** Test the statement in Lean, in a file of your own. Its hypotheses must be possible, known consequences must follow from it, and its definitions must give known values.
 - **1.4** Give a fresh agent only the Lean, without comments or telling names, and ask what it says. It must not see this conversation, your notes or any other hint, so first ask it what else it can see. If it sees a hint, use another agent. The answer must match the claim.
