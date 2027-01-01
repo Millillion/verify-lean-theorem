@@ -35,7 +35,7 @@ Never build or run the project's code yourself. It could be malicious. Only `lak
 ## Check 2: the proof proves that statement with no extra assumption
 
 - **2.1** Search the web for a published export of this proof, which is one file holding the finished proof, and download it. Anyone's will do, because the checkers recheck it.
-- **2.2** If there is no export, copy the project's `.lean` files instead, but none that replace an official library.
+- **2.2** If there is no export, copy the project's `.lean` files instead, but none that replace an official library. If you have to change any of them, for example to fit a newer Lean, put every change in one patch file, and confirm that it turns the original files into exactly the ones you checked.
 - **2.3** Make a new Lake project with an official Lean release (4.35 or later), the official libraries in the versions the proof uses, and a `Challenge.lean` with the statement from check 1, every definition it needs written out in full, and `sorry` as its proof.
 - **2.4** In `comparator.json`, permit only the axioms `propext`, `Classical.choice` and `Quot.sound`.
 - **2.5** Only if the export was made with Lean before 4.35: export `Challenge.lean` with that same Lean and [lean4export](https://github.com/leanprover/lean4export), and pass it with `--challenge-from-export=<file>`. In 2.6, replace `--paranoid` with the same checkers listed under `external_kernels`, using [lean4lean](https://github.com/digama0/lean4lean) built from its nearest `arena-v` branch.
@@ -85,7 +85,7 @@ If there is no repository, replace `in <repository> at commit <commit>` with one
 - If the file is on the web: `in the file at <URL> with SHA-256 <hash>`
 - Otherwise: `in the file with SHA-256 <hash>`
 
-If you checked the proof with a patch, add `, with the patch <URL> (sha256 <hash>) applied,` after the commit.
+If the files you checked differ from that commit in any way, even only in import lines, publish the patch and add `, with the patch <URL> (sha256 <hash>) applied,` after the commit.
 
 **The `.md` file** is the report. Make it irreducibly simple: everything a reader needs to judge the verdict, in plain words, and nothing more. It must include:
 
